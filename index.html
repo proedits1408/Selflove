@@ -12,8 +12,6 @@ h1{text-align:center;font-size:30px;line-height:1.4}
 background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
 animation:grad 4s linear infinite}
 @keyframes grad{to{background-position:300% 0}}
-
-/* Neon underline + चलती हुई micro LED */
 .neonLine{position:relative;display:inline-block;padding-bottom:12px}
 .neonLine:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:4px;
 background:linear-gradient(90deg,#00E5FF,#FF2E9A,#FFE600,#00E676,#00E5FF);
@@ -24,7 +22,6 @@ background:#fff;z-index:2;
 box-shadow:0 0 6px #fff,0 0 14px #00E5FF,0 0 24px #00E5FF,0 0 36px #FF2E9A;
 animation:ledRun 2.4s ease-in-out infinite alternate}
 @keyframes ledRun{from{left:0}to{left:calc(100% - 11px)}}
-
 .headWrap{text-align:center}
 .sub{text-align:center;color:#cfd4ff;margin:16px auto 18px;max-width:540px;line-height:1.8;font-size:18px}
 .fayde{max-width:560px;margin:0 auto 24px;background:#12122b;border:2px solid #FFE600;
@@ -38,7 +35,8 @@ box-shadow:0 0 18px rgba(0,229,255,.12)}
 .num{display:inline-block;background:linear-gradient(90deg,#FF2E9A,#FF8A00);
 padding:5px 13px;border-radius:20px;font-size:13px;font-weight:900;margin-bottom:12px}
 .hook{font-size:21px;font-weight:900;line-height:1.6}
-.readBtn{width:100%;margin-top:16px;border:0;padding:15px;border-radius:14px;cursor:pointer;
+.readBtn{display:block;text-align:center;text-decoration:none;width:100%;margin-top:16px;
+padding:15px;border-radius:14px;cursor:pointer;
 background:linear-gradient(90deg,#FF2E9A,#FF8A00,#FF2E9A);background-size:200% 100%;
 color:#fff;font-size:17px;font-weight:900;animation:grad 2.5s linear infinite}
 .count{display:none;text-align:center;margin-top:16px;color:#FFE600;font-weight:900;font-size:17px;line-height:1.6}
@@ -75,7 +73,6 @@ Hook पढ़ो, Read More दबाओ, और एक एक skill सीख�
 <div class="watermark">gedbs.in</div>
 
 <script>
-/* AdOperator Smart Link */
 var SMART_LINK = "https://wwpb.ailooe.com/redirect-zone/09c73cb2";
 
 var POSTS = [
@@ -84,55 +81,46 @@ var POSTS = [
  caption:"ज्यादातर लोग सोचते हैं खुद से प्यार अपने आप हो जाता है, लेकिन सच ये है कि ये रोज की practice से बनता है। जैसे cycle चलाना सीखा था, वैसे ही खुद को समझना, खुद को वक्त देना और खुद की इज्जत करना भी सीखा जा सकता है।",
  skill:"आज की Skill: खुद को वक्त दो",
  steps:["रोज 10 minute सिर्फ अपने लिए रखो, phone side में रखो","उस वक्त में सोचो, आज मन कैसा है और क्यों","अपनी एक अच्छी बात जोर से बोलो"]},
-
 {hook:"तुम खुद से प्यार नहीं करते, इसलिए हर कोई तुम्हें तोड़ देता है",
  title:"पहले Skill सीखो, फिर प्यार करो",
  caption:"जब इंसान खुद को value नहीं देता, तो दूसरे भी उसकी value नहीं करते। Self Love की skill तुम्हें सिखाएगी कि अपनी सीमा कैसे बनाए और अपनी शांति को सबसे पहले कैसे रखे। ये सीख लिया तो कोई तुम्हें आसानी से hurt नहीं कर पाएगा।",
  skill:"आज की Skill: अपनी सीमा बनाओ",
  steps:["जो बात बुरी लगे, उसे उसी वक्त शांति से बोलो","हर किसी को हर वक्त available मत रहो","अपनी शांति तोड़ने वाली बात से दूर रहो"]},
-
 {hook:"रोज 10 minute, बस इतने में Self Love सीख सकते हो",
  title:"10 Minute वाली Self Love Practice",
  caption:"Skill सीखने के लिए घंटों नहीं चाहिए, रोज का छोटा सा वक्त चाहिए। सुबह उठकर खुद से बात करना, अपनी अच्छी बातें लिखना और दिन भर खुद को दोष न देना, यही छोटी practice तुम्हें अंदर से मजबूत बना देगी।",
  skill:"आज की Skill: 10 Minute Practice",
  steps:["सुबह 3 minute गहरी सांस लो","3 minute अपनी 3 अच्छी बातें लिखो","4 minute आज का एक छोटा goal तय करो"]},
-
 {hook:"Na कहना Self Love की पहली skill है",
  title:"Na कहना सीखो, बिना डर के",
  caption:"हर बात पर हाँ कहने वाला इंसान अंदर से थक जाता है। Na कहना बदतमीजी नहीं है, ये अपनी हिफाजत है। इस skill से तुम अपना वक्त, अपनी energy और अपनी शांति बचा पाओगे। जो सच में तुम्हारा है, वो तुम्हारे na को भी समझेगा।",
  skill:"आज की Skill: Na कहना",
  steps:["तुरंत हाँ मत बोलो, बोलो सोच कर बताता हूँ","छोटी बात पर na कह कर practice शुरू करो","Na कहने के बाद सफाई ज्यादा मत दो"]},
-
 {hook:"खुद को माफ करना भी एक skill है",
  title:"पुरानी गलतियों से आजाद हो",
  caption:"तुम अपनी पुरानी गलतियों को पकड़ कर बैठे हो, इसलिए आगे नहीं बढ़ पा रहे। खुद को माफ करना कमजोरी नहीं, समझदारी है। गलती से सीखो, लेकिन खुद को रोज सजा मत दो। ये skill सीख ली तो मन हल्का हो जाएगा।",
  skill:"आज की Skill: खुद को माफ करो",
  steps:["पुरानी गलती एक कागज पर लिखो","उससे क्या सीखा, वो भी लिखो","फिर बोलो, सीख लिया, अब आगे बढ़ता हूँ"]},
-
 {hook:"Compare करना बंद करो, ये आदत तुम्हें बर्बाद कर रही है",
  title:"दूसरों से Compare मत करो",
  caption:"दूसरे की जिंदगी देख कर अपनी जिंदगी छोटी लगने लगती है। Self Love की skill तुम्हें सिखाएगी कि अपनी race खुद से है, किसी और से नहीं। तुम्हारी speed अलग है, तुम्हारा रास्ता अलग है। जब ये समझ आ गया, तो जलन खत्म और शांति शुरू।",
  skill:"आज की Skill: Compare बंद करो",
  steps:["जिससे compare होता है, उसे कुछ दिन mute करो","कल के खुद से आज को compare करो","अपनी छोटी जीत भी note करो"]},
-
 {hook:"अकेले रहना सीख लो, फिर कोई तुम्हें अकेला नहीं कर पाएगा",
  title:"अकेलेपन को ताकत बनाओ",
  caption:"जो इंसान अकेले खुश रहना सीख लेता है, उसे किसी के जाने का डर नहीं रहता। ये skill तुम्हें खुद के साथ वक्त बिताना सिखाएगी। अकेले चाय, अकेले walk, अकेले सोचना। धीरे धीरे तुम्हें अपनी company सबसे अच्छी लगने लगेगी।",
  skill:"आज की Skill: अकेले खुश रहो",
  steps:["आज अकेले 15 minute walk पर जाओ","Phone घर पर या जेब में रखो","अपने मन की बात खुद से करो"]},
-
 {hook:"अपनी body, अपना मन, दोनों की सुनना सीखो",
  title:"खुद की सुनो, सबसे पहले",
  caption:"थक गए हो तो रुको, मन नहीं है तो मना करो, भूख लगी है तो खाओ। छोटी छोटी बातों में खुद की सुनना ही Self Love की असली practice है। जो खुद की नहीं सुनता, दुनिया भी उसकी नहीं सुनती।",
  skill:"आज की Skill: खुद की सुनो",
  steps:["दिन में 3 बार रुको और पूछो, मुझे क्या चाहिए","थकान लगे तो 10 minute आराम करो","मन के खिलाफ काम कम करो"]},
-
 {hook:"Self Love मतलब खुद को बिगाड़ना नहीं, खुद को सुधारना है",
  title:"असली Self Love क्या होता है",
  caption:"बहुत लोग समझते हैं Self Love मतलब जो मन करे वो करो। असलियत में ये खुद को बेहतर बनाना है, बुरी आदत छोड़ना, सेहत का ध्यान रखना और अपने सपनों के लिए मेहनत करना। ये skill तुम्हें गिरने नहीं देगी, उठना सिखाएगी।",
  skill:"आज की Skill: एक बुरी आदत छोड़ो",
  steps:["एक बुरी आदत चुनो, सिर्फ एक","उसके बदले एक अच्छी आदत रखो","7 दिन लगातार करो, फिर अगली आदत लो"]},
-
 {hook:"30 दिन ये skill सीखो, खुद में फर्क दिखेगा",
  title:"30 दिन का Self Love Challenge",
  caption:"एक दिन में कुछ नहीं बदलता, लेकिन 30 दिन की लगातार practice इंसान को बदल देती है। रोज एक छोटा step, रोज खुद के लिए एक अच्छा काम। महीने के आखिर में तुम वही इंसान नहीं रहोगे जो आज हो।",
@@ -147,15 +135,14 @@ POSTS.forEach(function(p,i){
  '<div class="card">'
  +'<span class="num">Skill '+(i+1)+' / 10</span>'
  +'<div class="hook">'+p.hook+'</div>'
- +'<button class="readBtn" id="btn'+i+'" onclick="openPost('+i+')">Read More</button>'
+ +'<a class="readBtn" id="btn'+i+'" href="'+SMART_LINK+'" target="_blank" rel="noopener" onclick="startCount('+i+')">Read More</a>'
  +'<div class="count" id="count'+i+'"></div>'
  +'<div class="detail" id="detail'+i+'"><h2>'+p.title+'</h2><p>'+p.caption+'</p>'
  +'<div class="skill"><h3>'+p.skill+'</h3><ul>'+steps+'</ul></div></div>'
  +'</div>';
 });
 
-function openPost(i){
- window.open(SMART_LINK,"_blank");
+function startCount(i){
  var btn=document.getElementById("btn"+i);
  var count=document.getElementById("count"+i);
  var detail=document.getElementById("detail"+i);
@@ -171,7 +158,6 @@ function openPost(i){
    clearInterval(timer);
    count.style.display="none";
    detail.style.display="block";
-   detail.scrollIntoView({behavior:"smooth",block:"center"});
   }
  },1000);
 }
