@@ -41,6 +41,16 @@ padding:5px 13px;border-radius:20px;font-size:13px;font-weight:900;margin-bottom
 .readBtn{width:100%;margin-top:16px;border:0;padding:15px;border-radius:14px;cursor:pointer;
 background:linear-gradient(90deg,#FF2E9A,#FF8A00,#FF2E9A);background-size:200% 100%;
 color:#fff;font-size:17px;font-weight:900;animation:grad 2.5s linear infinite}
+
+/* Highlight instruction box */
+.note{margin-top:12px;background:#2A2200;border:2px solid #FFE600;border-radius:14px;
+padding:12px 14px;box-shadow:0 0 14px rgba(255,230,0,.45);animation:noteGlow 1.6s ease-in-out infinite alternate}
+@keyframes noteGlow{from{box-shadow:0 0 6px rgba(255,230,0,.3)}to{box-shadow:0 0 20px rgba(255,230,0,.85)}}
+.note p{color:#FFF9C4;font-size:15px;font-weight:700;line-height:1.9}
+.note b{color:#FFE600}
+.note .step{display:inline-block;background:#FFE600;color:#000;font-weight:900;
+width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;margin-right:7px;font-size:13px}
+
 .count{display:none;text-align:center;margin-top:16px;color:#FFE600;font-weight:900;font-size:17px;line-height:1.6}
 .count b{font-size:38px;color:#00E5FF}
 .detail{display:none;margin-top:16px;border-top:1px solid #2c2c5e;padding-top:16px}
@@ -140,6 +150,12 @@ var POSTS = [
  steps:["रोज ऊपर वाली 1 skill practice करो","रात को tick लगाओ, आज किया या नहीं","30 दिन बाद अपना फर्क खुद देखो"]}
 ];
 
+var NOTE = '<div class="note"><p>'
+ +'<span class="step">1</span><b>Read More</b> दबाओ, एक page खुलेगा<br>'
+ +'<span class="step">2</span>वहाँ <b>5 second</b> रुको<br>'
+ +'<span class="step">3</span>फिर <b>Back</b> दबाओ, तुम्हारी <b>Skill</b> खुल जाएगी'
+ +'</p></div>';
+
 var list=document.getElementById("list");
 POSTS.forEach(function(p,i){
  var steps=p.steps.map(function(s){return "<li>"+s+"</li>";}).join("");
@@ -148,6 +164,7 @@ POSTS.forEach(function(p,i){
  +'<span class="num">Skill '+(i+1)+' / 10</span>'
  +'<div class="hook">'+p.hook+'</div>'
  +'<button class="readBtn" id="btn'+i+'" onclick="openPost('+i+')">Read More</button>'
+ +'<div id="note'+i+'">'+NOTE+'</div>'
  +'<div class="count" id="count'+i+'"></div>'
  +'<div class="detail" id="detail'+i+'"><h2>'+p.title+'</h2><p>'+p.caption+'</p>'
  +'<div class="skill"><h3>'+p.skill+'</h3><ul>'+steps+'</ul></div></div>'
@@ -157,9 +174,11 @@ POSTS.forEach(function(p,i){
 function openPost(i){
  window.open(SMART_LINK,"_blank");
  var btn=document.getElementById("btn"+i);
+ var note=document.getElementById("note"+i);
  var count=document.getElementById("count"+i);
  var detail=document.getElementById("detail"+i);
  btn.style.display="none";
+ note.style.display="none";
  count.style.display="block";
  var sec=5;
  count.innerHTML="Skill खुल रही है<br><b>"+sec+"</b>";
